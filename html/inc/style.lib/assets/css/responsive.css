@@ -1,0 +1,362 @@
+
+
+
+@media (min-width: 1370px) {
+  .banner {
+    display:none;
+  }
+  .banner-responsive {
+    display:block;
+    background-image: url(../img/banner-bg.png);
+	background-repeat:no-repeat;
+	background-size: auto;
+	min-height:1000px;
+	padding-top:100px;
+
+
+}
+}
+
+@media (max-width: 1369px) {
+  .banner-responsive {
+    display:none;
+  }
+  .banner {
+    display:block;
+  }
+  .special{
+	  background-size:90% !important;
+	  margin-top:-200px !important;
+	  }
+.lts {
+    margin-top: 110px !important;
+}
+.special h1{
+	margin-top:200px !important;
+	}
+.rts {
+    float: right;
+    margin-top: -85px !important;
+}
+.footer{
+	padding:0 !important;
+	min-height:inherit !important;
+	position:relative !important;
+	}
+.powered{
+	width:95% !important;
+	position:relative !important;
+	margin-top:10px !important;
+	}
+
+
+}
+
+@media (max-width: 1200px) {
+  .banner-responsive {
+    display:block;
+		 /* Safari 4-5, Chrome 1-9 */
+  background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(#02b1dc), to(#237aba));
+
+  /* Safari 5.1, Chrome 10+ */
+  background: -webkit-linear-gradient(top, #02b1dc, #237aba);
+
+  /* Firefox 3.6+ */
+  background: -moz-linear-gradient(top, #02b1dc, #237aba);
+
+  /* IE 10 */
+  background: -ms-linear-gradient(top, #02b1dc, #237aba);
+
+  /* Opera 11.10+ */
+  background: -o-linear-gradient(top, #02b1dc, #237aba);
+  }
+ #layerslider2{
+	 display:none;
+	 }
+.banner-area{
+	height:auto !important;
+	margin-bottom:50px;
+	
+	}
+  .banner {
+    display:none;
+  }
+  .collapse{
+	float:right;
+	margin-top:10px;
+	}
+.special {
+
+  background:#237aba;
+	margin-top:30px !important;
+	background-image:none !important;
+	display: block;
+	min-height:inherit !important;
+	padding:0px !important;
+}
+.lts{
+	margin-top:0px !important;
+	padding-left:0px !important;
+	}
+.special h1{
+	margin-top:20px !important;
+	}
+.rts{
+	display:none;
+	}
+.portfolio h3{
+	transform:none !important;
+	}
+.portfolio h4{
+	transform:none !important;
+	}
+.portfolio h5{
+	transform:none !important;
+	}
+.portfolio h6{
+	transform:none !important;
+	}
+.portfolio h1{
+	transform:none !important;
+	}
+.portfolio .col-md-3 {
+    width: 32% !important;
+    padding: 0;
+    float: none;
+    display: inline-block;
+    text-align: center;
+}
+.portfolio .container {
+    max-width: 100%;
+    width: auto !important;
+}
+.portfolio h2{
+	margin-bottom:55px;
+	}
+.footer{
+	padding:0 !important;
+	}
+.powered{
+	width:100% !important;
+	position:relative !important;
+	margin-top:50px !important;
+	}
+.slider h1{
+	display:none;
+	}
+.slide1{
+	background-position:center center !important;
+	}
+.slide2{
+	background-position:center center !important;
+	}
+.slide3{
+	background-position:center center !important;
+	}
+}
+@media (max-width: 991px) {
+.d-none{
+    display:none;
+}	
+.mobs{
+    float:left;
+    width:50%;
+}
+.fmobs{
+    float:left;
+    width:100%;
+    margin-top:10px;
+}
+.mobs a:hover{
+    text-decoration:none;
+}
+.fmobs a:hover{
+    text-decoration:none;
+}
+.mobs p{
+    border:2px solid #fff !important;
+}
+.fmobs p{
+    border:2px solid #fff !important;
+}
+.green{
+	margin-bottom:70px;
+	}
+.blue{
+	margin-bottom:70px;
+	}
+	
+.service-area h4 a{
+	margin-top:0px !important;
+	}
+.slide1{
+	background-size:100% auto !important;
+	}
+.slide2{
+	background-size:100% auto !important;
+	}
+.slide3{
+	background-size:100% auto !important;
+	}
+.navbar-nav {
+    margin: 0px -15px !important;
+}
+.pull-left{
+	text-align:center;
+	width:100%;
+	}
+.pull-right{
+	text-align:center;
+	width:100%;
+	}
+.logo-area img {
+    float: left;
+     margin-top: 0px; 
+    max-width: 100%;
+    width: 48%;
+    position: relative;
+}
+.enqs{
+	float:none;
+	width:100%;
+	display:inline-block;
+	text-align:center;
+	}
+.enqs button{
+	float:none;
+	display:inline-block;
+	text-align:center;
+	margin-top:15px;
+	width:auto !important;
+	}
+.enqs input{
+	float:none;
+	display:inline-block;
+	text-align:center;
+	width:100%;
+	margin-top:10px;
+	}
+.portfolio .col-md-3{
+	width:100% !important;
+	}
+.portfolio h2{
+	margin-bottom:10px !important;
+	}
+.portfolio h1{
+	background-size:contain !important;
+	}
+.portfolio h3{
+	background-size:contain !important;
+	}
+.portfolio h4{
+	background-size:contain !important;
+	}
+.portfolio h5{
+	background-size:contain !important;
+	}
+.portfolio h6{
+	background-size:contain !important;
+	}
+.collapse {
+    width: 100%;
+    float: left;
+    margin-top: 10px;
+	border-top:0px !important;
+}
+.navbar-nav > li {
+    float: left;
+    display: inline-block;
+    text-align: left;
+    padding-top: 15px;
+    z-index: 9999999999999999;
+    padding-bottom: 15px;
+    width: 100%;
+}
+}
+@media (max-width: 991px) {
+	.logo-area img {
+    float: left;
+    margin-top: 0px;
+    max-width: 100%;
+    width: 60%;
+    position: relative;
+}
+.desktop{
+	display:none;
+	}
+.mobile{
+	display:block;
+	padding:0;
+	padding-left:0 !important;
+	padding-right:0 !important;
+	width:100%;
+	}
+#side-nav{
+	padding-bottom:0px !important;
+	margin-bottom:20px;
+	}
+.logo-area .container{
+    padding-left:0px;
+    padding-right:0px;
+}
+.menu-area{
+    background:#d2e4ff;
+    float:left;
+}
+}
+@media (max-width: 500px) {
+	.logo-area img {
+    float: left;
+    margin-top: 0px;
+    max-width: 100%;
+    width: 300px;
+    position: relative;
+}
+.navbar-toggle{
+	margin-top:18px;
+	}
+.bani .fa{
+	font-size:30px;
+	}
+.banis .fa{
+	font-size:30px;
+	}
+.notification p {
+    color: #fff;
+    font-size: 15px;
+    margin-top: 4px;
+    font-style: italic;
+    text-align: justify;
+    line-height: 1.8;
+}
+.footer-bottom .fa{
+	margin-right:5px;
+	}
+.banner-content h1{
+    font-size:28px;
+}
+.align-items-center{
+    display:block;
+}
+.about-content  {
+    padding-left: 0px;
+}
+.about-content .section-title {
+    padding-left: 0px;
+}
+.about-content .section-title .subtitle {
+    display:none;
+}
+.section-title h2 {
+    margin-top: 20px;
+    font-size: 36px;
+    margin-bottom: 17px;
+}
+.service .text-lg-end {
+    text-align: left;
+}
+.gallery-area .text-lg-end {
+    text-align: left;
+    margin-bottom: 40px;
+}
+}

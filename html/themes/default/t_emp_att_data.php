@@ -1,0 +1,177 @@
+<?php
+get_teacher_header();
+$action_type = '';
+if(isset($_REQUEST['q']))
+{
+	$action_type = $_REQUEST['q'];
+}
+if ($action_type !=='view' && $action_type !=='add' && $action_type !=='edit'){
+	$_SESSION['err'] = "UNKNOWN REQUEST";
+    header ('location:'.WB_URL.$adminPath.'/index'.'');
+	exit();	
+}
+get_fin_year();
+?>
+
+<script type="text/javascript" src="<?php echo WB_STYLE_URL; ?>js/jquery-1.9.1.js"></script>
+<script>
+$(document).ready(function() {
+	 $("#stdsearch").change(function() {
+		
+        var std_id = $(this).val();
+		
+		var divResult = $('#div_teachersearch'); 
+
+		divResult.html('Loading..');
+			var UrlToPass = 'action=get_section_rpt&teacher_id='+teacher_id;
+			$.ajax({ 
+			type : 'POST',
+			data : UrlToPass,
+			url  : '<?php echo WB_URL.'users/find/' ?>',
+			success: function(responseText){ 
+					divResult.html(responseText);
+			}
+			});
+     });
+});
+</script>
+
+
+<div id="content">
+  <div id="content-header">
+    <div id="breadcrumb"> <a href="<?php echo WB_URL.'tdashboard'; ?>" title="Go to Home" class="tip-bottom"><i class="icon-home"></i> Home</a></div>
+    <h1>Teacher/Staff Raw Data Attendance Report</h1>
+  </div>
+             
+              <?php if($action_type == 'view') { ?>
+                    
+               <div class="container-fluid"><hr>
+                    <div class="row-fluid">
+                      <div class="span12">
+                           <div class="widget-box">
+                              <div class="widget-title"> <span class="icon"><i class="icon-th"></i></span>
+                                <h5>Raw Data Attendance Details</h5>
+                                
+                              </div>
+                              
+                              <div class="widget-content nopadding">
+                                     <div class="row-fluid">
+                                      <div class="span12">
+                                        <div class="widget-box">
+                                          <div class="widget-title"> <span class="icon"> <i class="icon-list"></i> </span>
+                                            <h5>Search</h5>
+                                          </div>
+                                          <div class="widget-content">
+                                          
+                               <?php
+                               
+                                   $f_date = date('d-m-Y'); $t_date = date('d-m-Y'); 
+									$from_date = ''; $to_date = '';
+							        $search = ''; $teacher_id = '';
+							        $type = 'All'; $status = 'All';
+									if(isset($_GET['search']))
+									{
+										$search = 'search';
+										if(isset($_GET['from_date']))
+										{
+											$from_date = $_GET['from_date'];
+											$f_date = $_GET['from_date'];
+										}
+										if(isset($_GET['to_date']))
+										{
+											$to_date = $_GET['to_date'];
+											$t_date = $_GET['to_date'];
+										}
+									
+									}
+							  ?>
+
+                                      <form name="filter_from" method="get" action="<?php echo WB_URL.'t_emp_att_data' ?>">
+                                        <input type="hidden" name="q" value="view" />
+                                            
+                                           <div class="frm-lefts">
+                                             From : 
+                                                <input type="text" style="width:120px;"  data-date="<?php echo $f_date; ?>" data-date-format="dd-mm-yyyy" value="<?php echo $f_date; ?>" class="datepicker span5" name="from_date" required>
+                                                To : 
+                                                <input type="text" style="width:120px;"  data-date="<?php echo $t_date; ?>" data-date-format="dd-mm-yyyy" value="<?php echo $t_date; ?>" class="datepicker span5" name="to_date" required>
+                                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                               </div>  
+                                           
+                                           
+                                            <input type="submit" name="search" value="Search" class="btn btn-success">
+                                            
+                                      </form>      
+                                            <br/>   
+                                            
+                                          </div>
+                                        </div>
+                                      </div>
+                                      
+                                    </div>
+                              </div>
+                              
+                              <input type="hidden" name="fin_year" value="<?php echo $fin_year; ?>" id="fin_year">
+                              <div class="widget-content nopadding">
+                                <table class="table table-bordered data-table">
+                                  <thead>
+                                    <tr>
+                                      <th width="70px;">Sl. No.</th>
+                                      <th>Emp. Name</th>
+                                      <th>Emp. Type</th>
+                                      <th>Date</th>
+                                      <th>Attandance DateTime</th>
+                                      
+                                      
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                  <?php
+								  
+								    $cnt = 1;
+									if(isset($_GET['search']))
+									{ 
+									 
+								     get_biometric_raw_data($fin_year, $from_date, $to_date, $_SESSION['teacher_id'], "All" , "All");
+								     //echo $getbiometricrawdata1;
+									 while($row = mysqli_fetch_array($getbiometricrawdata)) {
+								  ?>
+                                    <tr class="gradeX">
+                                      	  <td width="70px;"><center><?php echo $cnt ?></td>
+                                          <td><center><?php echo $row['name']; ?></td>
+                                          <td><center><?php echo $row['t_type']; ?></td>
+                                          <td><center><?php echo $row['dt']; ?></td>
+                                          <td><center><?php echo date('d-m-Y h:i:s A', strtotime($row['attandence_ts'])); ?></td>
+                                          
+                                          <!--background:#36e60a;-->
+                                    </tr>
+                                  <?php
+								     $cnt++;
+									 }
+									 
+									}//if 
+								    ?>
+                                    
+                                  </tbody>
+                                </table>
+                                
+                              </div>
+                              
+                              
+                              
+                            </div>
+                      </div>
+                    </div>
+    
+  				</div>
+                    
+                    
+                <?php } ?>
+             
+            
+           
+          
+</div>
+
+<?php 
+get_index_footer();
+?>

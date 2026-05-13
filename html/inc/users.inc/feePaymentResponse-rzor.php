@@ -1,0 +1,223 @@
+<?php
+include_once WB_ADMIN_INC_BASE. 'adminFunc.php';
+error_reporting(0);
+require_once(WB_USER_INC_BASE.'razorpay/config.php');
+require_once(WB_USER_INC_BASE.'razorpay/Razorpay.php');
+
+use Razorpay\Api\Api;
+use Razorpay\Api\Errors\SignatureVerificationError;
+
+$success = true;
+
+$error = "Payment Failed";
+
+$R_invoice_id = $_SESSION['InvoiceId'];
+
+if (empty($_POST['razorpay_payment_id']) === false)
+{
+    $api = new Api($keyId, $keySecret);
+
+    try
+    {
+        // Please note that the razorpay order ID must
+        // come from a trusted source (session here, but
+        // could be database or something else)
+        $attributes = array(
+            'razorpay_order_id' => $_SESSION['razorpay_order_id'],
+            'razorpay_payment_id' => $_POST['razorpay_payment_id'],
+            'razorpay_signature' => $_POST['razorpay_signature']
+        );
+
+        $api->utility->verifyPaymentSignature($attributes);
+        
+        $paymentId = $_POST['razorpay_payment_id'];
+        $qry_i = mysqli_query($conn, "select * from invoice where id = '$R_invoice_id'");
+        $row_i = mysqli_fetch_array($qry_i);
+        if($row_i)
+        {
+            $amount = $row_i['amount'];
+            $api->payment->fetch($paymentId)->capture(array('amount'=>$amount,'currency' => 'INR'));
+        }
+        
+    }
+    catch(SignatureVerificationError $e)
+    {
+        echo "failed"; 
+    }
+}
+if ($success === true)
+{
+    
+        
+        $invoice_id = '';
+        $Req_Amount = 0;
+        $qry_i = mysqli_query($conn, "select * from invoice where id = '$R_invoice_id'");
+        $row_i = mysqli_fetch_array($qry_i);
+        if($row_i)
+        {
+        	$Req_Amount = $row_i['amount'];
+        	$_SESSION['FeeAmount'] = $Req_Amount;
+        	
+        	$reqtoken = $row_i['token_no'];
+            $_SESSION['parentTokens'] = $reqtoken;
+        	
+        	$_SESSION['student_id'] = $row_i['student_id'];
+        	$_SESSION['admission_no'] = $row_i['admission_no'];
+        	$_SESSION['logged_in'] = TRUE;
+        	$invoice_id = $row_i['id'];
+        }
+        else
+        {
+            echo "failed"; 
+            exit();
+        }
+        
+		
+			$invoiceid = $_POST['razorpay_payment_id'];
+			$amount = $Req_Amount;
+			$transid = $_SESSION['razorpay_order_id'];
+			$_SESSION['feeTransId'] = $invoiceid;
+			$_SESSION['feeOrderId'] = $invoice_id;
+			$_SESSION['feeTransAmt'] = $Req_Amount;
+			$update_qry = "update invoice set
+					   res_invoice_id='$invoiceid',
+					   res_amount='$amount',
+					   res_trans_id='$transid',
+					   paid='Y',
+					   trans_status='Successful' where id = '$_SESSION[InvoiceId]' ";
+			mysqli_query($conn, $update_qry);
+			
+			$student_id = "";
+			$student_name = "";
+			$student_status = "";
+			$mobile_no = "";
+			$invoice_for = "";
+			
+			$s_qry = mysqli_query($conn, "select i.*, s.mobile_no, s.status from invoice i left join student s on i.student_id = s.id where i.id = '$_SESSION[InvoiceId]' ");
+			$s_row = mysqli_fetch_array($s_qry);
+			if($s_row)
+			{
+				$student_id = $s_row['student_id'];
+				$student_name = $s_row['name'];
+				$student_status = $s_row['status'];
+				$mobile_no = $s_row['mobile_no'];
+				$invoice_for = $s_row['invoice_for'];
+			}
+			 
+			get_active_fin_year();		
+			if($student_status == 'H' || $student_status == 'P')
+			{
+			    activate_student($fin_year, $student_id);		
+			}
+            
+            $phone = $mobile_no;
+			
+			if($phone != "" && strlen($phone) == 10) {
+				$message = 'Fee of '.$student_name.' with Transaction Id '.$transid.' for Rs. '.$amount.' has been successful. '.$school_short_name;
+				$newmsg = urlencode($message);
+		
+				$smsurl = $sms_api_url."?UserID=".$sms_api_username."&Password=".$sms_api_password."&SenderID=".$sms_api_senderid."&Phno=".$phone."&Msg=".$newmsg."";
+		
+				$ch = curl_init();
+				curl_setopt($ch, CURLOPT_URL      ,$smsurl);
+				curl_setopt($ch, CURLOPT_POST      ,0);
+				curl_setopt($ch, CURLOPT_FOLLOWLOCATION  ,0);
+				curl_setopt($ch, CURLOPT_HEADER      ,0);  // DO NOT RETURN HTTP HEADERS
+				curl_setopt($ch, CURLOPT_RETURNTRANSFER  ,1);  // RETURN THE CONTENTS OF THE CALL
+				curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.152 Safari/535.19 CoolNovo/2.0.3.55");
+				$html = curl_exec($ch);
+				curl_close($ch);
+			}
+			
+		
+			$t_date = date('Y-m-d');
+			
+			
+			
+			get_receipt_no();
+			$student_id = $_SESSION['student_id'];
+			
+			$qry_check_frcv = mysqli_query($conn, "select * from feereceive where invoice_id = '$_SESSION[InvoiceId]' ");
+			$row_check_frcv = mysqli_fetch_array($qry_check_frcv);
+			if(!$row_check_frcv)
+			{		
+					$tr_date = date('Y-m-d H:i:s');
+					$insert_qry = "Insert into feereceive set
+									 invoice_id = '$_SESSION[InvoiceId]',
+									 finyear = '$fin_year',
+									 sl_no = '$receipt_sl_no',
+									 receipt_no = '$auto_receipt_no',
+									 receipt_date = '$tr_date',
+									 receipt_for = '$invoice_for',
+									 student_id = '$student_id',
+									 due_amount = '$amount',
+									 fineamount = '0',
+									 total_amount = '$amount',
+									 received_amount = '$amount',
+									 username = '$_SESSION[admission_no]',
+									 receipt_mode = 'ON',
+									 payment_mode = 'ONLINE',
+									 ref_no = '$_SESSION[fee_bank_ref_no]',
+									 tr_date = '$tr_date' ";
+					mysqli_query($conn, $insert_qry);
+					$insert_id = mysqli_insert_id($conn);
+					$_SESSION['FeeRcvID'] = $insert_id;
+					
+					$received_amount = $amount;
+					
+					get_latefine_details();
+					$fee_due_amt = 0;
+					$fee_fine_amt = 0;
+						 
+					$qry_fee = mysqli_query($conn, "select id, balance_amt, fee_amt-concession_amt as due_amt, fine_amt from feeplan where finyear = '$fin_year' and student_id = '$student_id' and balance_amt > 0 order by due_date, seq");
+					while($row_fee = mysqli_fetch_array($qry_fee))
+					 { 
+						 if($received_amount > 0)
+						 {
+							 $fee_due_amt = $row_fee['due_amt'];
+							 $fee_fine_amt = $row_fee['fine_amt'];
+							 $total_due_amount =  $row_fee['balance_amt'];
+							 
+							 $paid_amt = 0;
+							 if($received_amount >= $total_due_amount)
+							 {
+								 $paid_amt = $total_due_amount;
+							 }
+							 else
+							 {
+								 $paid_amt = $received_amount;
+							 }
+							 //
+							 $received_amount = $received_amount - $paid_amt;
+							 
+							 $status = 'PP';
+							 if($total_due_amount <= $paid_amt)
+							 {
+								 $status = 'P';
+							 }
+				
+							 mysqli_query($conn, "update feeplan set paid_amt = paid_amt + $paid_amt, balance_amt = balance_amt - $paid_amt, status = '$status' where id = '$row_fee[id]'");
+							 
+							  $insert_dtls = "Insert into feereceive_details set
+							  feereceive_id = '$insert_id',
+							  feeplan_id = '$row_fee[id]',
+							  paid_amt = '$paid_amt' ";
+							  $result_dtls = mysqli_query($conn, $insert_dtls);
+						 }
+					 }
+			}
+			
+			$_SESSION['feeTransStatus'] = 'S';
+			
+    
+    $_SESSION['r_payment_id'] = $_POST['razorpay_payment_id'];
+    
+    echo "success"; 
+    
+}
+else
+{
+    echo "failed"; 
+}
+exit();
+?>

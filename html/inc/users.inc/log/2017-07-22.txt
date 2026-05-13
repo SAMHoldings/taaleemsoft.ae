@@ -1,0 +1,3 @@
+2017-07-22 04:20:26 - https://paynetzuat.atomtech.in/paynetz/epi/fts?login=160&pass=Test@123&udf1=Hitesh Kumar&udf2=mukeshcool358@gmail.com&udf3=9204122371&udf4=Ruby 101,Srinat Rock Garden,Prakash Nagar ,telco&ttype=NBFundTransfer&prodid=LOYOLA&amt=9540&txncurr=INR&txnscamt=0&clientcode=NDYz&txnid=155122&date=22/07/2017%2004:07:26&custacc=115/16&ru=http://localhost/school-fee/users/paymentResponse?token=b7cc6853dffabeec30d28d045f49e826
+2017-07-22 04:20:28 - <html><head><title>Error</title></head><body>Missing mandatory value for parameter - </body></html>
+2017-07-22 04:20:28 - https://paynetzuat.atomtech.in/paynetz/epi/fts?&ttype=NBFundTransfer&tempTxnId=&token=&txnStage=1

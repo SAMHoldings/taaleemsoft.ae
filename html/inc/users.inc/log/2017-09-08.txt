@@ -1,0 +1,9 @@
+2017-09-08 05:22:31 - https://paynetzuat.atomtech.in/paynetz/epi/fts?login=160&pass=Test@123&udf1=&udf2=&udf3=&udf4=&ttype=NBFundTransfer&prodid=NSE&amt=1200&txncurr=INR&txnscamt=0&clientcode=NTczYTViNDU2NWM0Mjg0YTczYzYyNDY4N2ZmYWZiNjk%3D&txnid=162440&date=08/09/2017%2005:09:31&custacc=&ru=http://localhost/school-fee/users/apppaymentResponse?token=07cedd5d858ab4ffda1c3bcef03e64a6
+2017-09-08 05:22:37 - <html><head><title>Error</title></head><body>Missing mandatory value for parameter - udf3</body></html>
+2017-09-08 05:22:37 - https://paynetzuat.atomtech.in/paynetz/epi/fts?&ttype=NBFundTransfer&tempTxnId=&token=&txnStage=1
+2017-09-08 15:25:28 - https://paynetzuat.atomtech.in/paynetz/epi/fts?login=160&pass=Test@123&udf1=&udf2=&udf3=&udf4=&ttype=NBFundTransfer&prodid=NSE&amt=1200&txncurr=INR&txnscamt=0&clientcode=N2FlODBhYTUxOTYzMjRhOGVhMDZhNzYzMjgxNWFmNzE%3D&txnid=287563&date=08/09/2017%2003:09:28&custacc=&ru=http://localhost/school-fee/users/apppaymentResponse?token=3bb2961c682662b6650a2b5980675a15
+2017-09-08 15:25:35 - <html><head><title>Error</title></head><body>Missing mandatory value for parameter - udf3</body></html>
+2017-09-08 15:25:35 - https://paynetzuat.atomtech.in/paynetz/epi/fts?&ttype=NBFundTransfer&tempTxnId=&token=&txnStage=1
+2017-09-08 15:36:10 - https://paynetzuat.atomtech.in/paynetz/epi/fts?login=160&pass=Test@123&udf1=&udf2=&udf3=&udf4=&ttype=NBFundTransfer&prodid=NSE&amt=1200&txncurr=INR&txnscamt=0&clientcode=NDA5YmI3MDNmN2M4YzRhYjUxZmFjN2EzMDQwM2U3M2U%3D&txnid=466969&date=08/09/2017%2003:09:10&custacc=&ru=http://localhost/school-fee/users/apppaymentResponse?token=3bb2961c682662b6650a2b5980675a15
+2017-09-08 15:36:18 - <html><head><title>Error</title></head><body>Missing mandatory value for parameter - udf3</body></html>
+2017-09-08 15:36:18 - https://paynetzuat.atomtech.in/paynetz/epi/fts?&ttype=NBFundTransfer&tempTxnId=&token=&txnStage=1
